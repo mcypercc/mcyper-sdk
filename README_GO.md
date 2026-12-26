@@ -3,13 +3,13 @@
 ## 安装
 
 ```bash
-go get github.com/mcyper/mcyper-sdk/mcyper-go
+go get github.com/mcypercc/mcyper-sdk/mcyper-go
 ```
 
 ## 初始化
 
 ```go
-import "github.com/mcyper/mcyper-sdk/mcyper-go/mcyper"
+import "github.com/mcypercc/mcyper-sdk/mcyper-go/mcyper"
 
 apiKey := "your_api_key"
 apiSecret := "your_api_secret"

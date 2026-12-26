@@ -3,7 +3,7 @@ package main
 import (
 	"encoding/json"
 	"fmt"
-	"github.com/mcyper/mcyper-sdk/mcyper-go/mcyper"
+	"github.com/mcypercc/mcyper-sdk/mcyper-go/mcyper"
 )
 
 func main() {
