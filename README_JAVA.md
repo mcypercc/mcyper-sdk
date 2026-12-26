@@ -1,13 +1,13 @@
-# StartPay Java SDK 接入指南
+# Mcyper Java SDK 接入指南
 
 ## 安装
 
-将 `StartPayClient.java` 拷贝到你的项目中。
+将 `McyperClient.java` 拷贝到你的项目中。
 
 ## 初始化
 
 ```java
-import startpay.StartPayClient;
+import mcyper.McyperClient;
 
 String apiKey = "your_api_key";
 String apiSecret = "your_api_secret";
@@ -19,8 +19,8 @@ String apiSecret = "your_api_secret";
 Map<String, Object> params = new HashMap<>();
 params.put("mchOrderNo", "ORDER123456");
 
-String resp = StartPayClient.spGet(
-    "https://w3api.startpay.ai/api/public/query_dc_order",
+String resp = McyperClient.spGet(
+    "https://w3api.mcyper.cc/api/public/query_dc_order",
     params,
     apiSecret,
     apiKey,
@@ -40,8 +40,8 @@ params.put("orderAmount", 100);
 params.put("subject", "商品名称");
 params.put("notifyUrl", "https://your-domain.com/notify");
 
-String resp = StartPayClient.spPost(
-    "https://w3api.startpay.ai/api/public/create_dc_order",
+String resp = McyperClient.spPost(
+    "https://w3api.mcyper.cc/api/public/create_dc_order",
     params,
     apiSecret,
     apiKey,
@@ -67,7 +67,7 @@ public class CallbackController {
         String apiURL = "https://your-domain.com/callback/notify";
         String apiSecret = "your_api_secret";
 
-        boolean valid = StartPayClient.verifySign(
+        boolean valid = McyperClient.verifySign(
             method, apiURL, body, spTimestamp, spSign, apiSecret);
 
         if (!valid) {

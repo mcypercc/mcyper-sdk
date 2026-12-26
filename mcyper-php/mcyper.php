@@ -61,7 +61,7 @@ function goMapToString(array $arr): string {
  * 验证签名
  *
  * @param string $method    请求方法 "POST" / "GET"
- * @param string $url       你的回调 URL（必须和配置在 StartPay 后台的一致）
+ * @param string $url       你的回调 URL（必须和配置在 Mcyper 后台的一致）
  * @param array  $params    回调的业务参数（body 或 query 里的参数，排除 header）
  * @param string $timestamp Header: SP-TIMESTAMP
  * @param string $sign      Header: SP-SIGN
@@ -182,17 +182,17 @@ $apiKey    = "ead4b4a0-162a-4f4b-9846-da29f5696af1";
 
 
 
-//w3api-test.startpay.ai 为测试域名, 正式环境替换为  w3api.startpay.ai !!!
+//w3api-test.mcyper.cc 为测试域名, 正式环境替换为  w3api.mcyper.cc !!!
 
 
  //GET 示例  API收单/查询订单
-$url = "https://w3api-test.startpay.ai/api/public/query_dc_order";
+$url = "https://w3api-test.mcyper.cc/api/public/query_dc_order";
 $params = ["mchOrderNo" => "ORDER1872983743393"];
  $resp = spGet($url, $params, $apiSecret, $apiKey);
  echo "GET 响应: $resp\n";
 
  //POST 示例  API收单/创建订单
- $url = "https://w3api-test.startpay.ai/api/public/create_dc_order";
+ $url = "https://w3api-test.mcyper.cc/api/public/create_dc_order";
  $params = [
 	"mchOrderNo" => "ORDER1239234230",
 	"digitalCurrency" => "USDT" ,

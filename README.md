@@ -1,6 +1,6 @@
-# StartPay SDK
+# Mcyper SDK
 
-商户接入 StartPay 支付网关
+商户接入 Mcyper 支付网关
 
 ## 接入指南
 

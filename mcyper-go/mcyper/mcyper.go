@@ -1,4 +1,4 @@
-package startpay
+package mcyper
 
 import (
 	"bytes"
@@ -118,7 +118,7 @@ func SpPostJson(apiURL string, params map[string]interface{}, apiSecret, apiKey 
 
 
 
-// VerifySign 用于验证 StartPay 回调签名
+// VerifySign 用于验证 Mcyper 回调签名
 // method: "POST" / "GET"
 // apiURL: 你的回调URL，例如 "https://yourdomain.com/notify"
 // params: 回调传过来的参数（body解析成 map）

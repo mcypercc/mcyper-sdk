@@ -3,7 +3,7 @@ package main
 import (
 	"encoding/json"
 	"fmt"
-	"github.com/itstartpay/startpay-sdk/startpay-go/startpay"
+	"github.com/mcyper/mcyper-sdk/mcyper-go/mcyper"
 )
 
 func main() {
@@ -12,11 +12,11 @@ func main() {
 	apiKey := "6e867b71-37d4-41d1-bbce-a5972d9c718f"
 
 	// GET 示例
-	url1 := "https://w3api-test.startpay.ai/api/public/query_dc_order"
+	url1 := "https://w3api-test.mcyper.cc/api/public/query_dc_order"
 	params1 := map[string]interface{}{
 		"mchOrderNo": "ORDER187293193",
 	}
-	resp1, err := startpay.SpGet(url1, params1, apiSecret, apiKey, 10)
+	resp1, err := mcyper.SpGet(url1, params1, apiSecret, apiKey, 10)
 	if err != nil {
 		fmt.Println("GET error:", err)
 	} else {
@@ -24,7 +24,7 @@ func main() {
 	}
 
 	// POST 示例
-	url2 := "https://w3api-test.startpay.ai/api/public/create_dc_order"
+	url2 := "https://w3api-test.mcyper.cc/api/public/create_dc_order"
 	params2 := map[string]interface{}{
 		"mchOrderNo":      "ORDE133",
 		"digitalCurrency": "USDT",
@@ -36,7 +36,7 @@ func main() {
 		"returnUrl":       "https://java.com/",
 		"custId":          "trump001",
 	}
-	resp2, err := startpay.SpPostJson(url2, params2, apiSecret, apiKey, 10)
+	resp2, err := mcyper.SpPostJson(url2, params2, apiSecret, apiKey, 10)
 	if err != nil {
 		fmt.Println("POST error:", err)
 	} else {

@@ -1,4 +1,4 @@
-package startpay;
+package mcyper;
 
 import org.apache.http.client.methods.CloseableHttpResponse;
 import org.apache.http.client.methods.HttpGet;
@@ -18,7 +18,7 @@ import java.util.Map;
 import java.util.TreeMap;
 
 /**
- * StartPay API 客户端
+ * Mcyper API 客户端
  *
  * <p>提供与 Go SDK 一致的签名和请求逻辑:
  * <ul>
@@ -33,25 +33,25 @@ import java.util.TreeMap;
  * String apiKey = "your_api_key";
  * String apiSecret = "your_api_secret";
  *
- * StartPayClient client = new StartPayClient(apiKey, apiSecret);
+ * McyperClient client = new McyperClient(apiKey, apiSecret);
  *
  * // GET 请求
  * Map<String, Object> params = new HashMap<>();
  * params.put("mchOrderNo", "ORDER123");
- * String resp = StartPayClient.spGet(
- *     "https://w3api-test.startpay.ai/api/public/query_dc_order",
+ * String resp = McyperClient.spGet(
+ *     "https://w3api-test.mcyper.cc/api/public/query_dc_order",
  *     params, apiSecret, apiKey, 10);
  *
  * // POST 请求
  * Map<String, Object> postParams = new HashMap<>();
  * postParams.put("mchOrderNo", "ORDER456");
  * postParams.put("digitalCurrency", "USDT");
- * String resp = StartPayClient.spPost(
- *     "https://w3api-test.startpay.ai/api/public/create_dc_order",
+ * String resp = McyperClient.spPost(
+ *     "https://w3api-test.mcyper.cc/api/public/create_dc_order",
  *     postParams, apiSecret, apiKey, 10);
  * }</pre>
  */
-public class StartPayClient {
+public class McyperClient {
 
     private static final String HMAC_SHA1_ALGORITHM = "HmacSHA1";
 
@@ -250,7 +250,7 @@ public class StartPayClient {
     }
 
     /**
-     * 验证 StartPay 回调签名
+     * 验证 Mcyper 回调签名
      *
      * @param method     请求方法 "POST" / "GET"
      * @param apiURL     回调地址(需与发起请求时一致)

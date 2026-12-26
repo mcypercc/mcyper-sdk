@@ -1,4 +1,4 @@
-package startpay;
+package mcyper;
 
 import java.util.Collections;
 import java.util.HashMap;
@@ -28,16 +28,16 @@ import java.util.Map;
  
 
 @RestController
-@RequestMapping("/iapStartpay/2025/")
+@RequestMapping("/iapMcyper/2025/")
 public class OrderApi {
 
 	// 替换为你的实际密钥
 	private static final String API_SECRET = "/ranfszjFnvorq7mdnxV2PyInC5dkpnnbQnd6PSn84g=";
 
-	private static final String CALLBACK_URL = "http://127.0.0.1:5757/iapStartpay/2025/callback.do";
+	private static final String CALLBACK_URL = "http://127.0.0.1:5757/iapMcyper/2025/callback.do";
 
 	/**
-	 * 处理 StartPay 的回调请求 * @param spSign Header: SP-SIGN
+	 * 处理 Mcyper 的回调请求 * @param spSign Header: SP-SIGN
 	 * 
 	 * @param spTimestamp Header: SP-TIMESTAMP
 	 * @param requestBody JSON Body 解析为 Map
@@ -58,7 +58,7 @@ public class OrderApi {
 		String url = CALLBACK_URL; // 使用配置的完整 URL
 
 		// 2. 调用签名验证方法
-		boolean isValid = StartPayClient.verifySign(method, url, requestBody, spTimestamp, spSign, API_SECRET);
+		boolean isValid = McyperClient.verifySign(method, url, requestBody, spTimestamp, spSign, API_SECRET);
 
 		// 3. 根据验证结果进行处理
 		if (isValid) {

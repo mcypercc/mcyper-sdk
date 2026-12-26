@@ -1,20 +1,20 @@
 package com.hilive.client.utils;
 
-import startpay.StartPayClient;
+import mcyper.McyperClient;
 
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-public class StartPayUtil {
+public class McyperUtil {
 
     private static final String apiKey = "key";
     private static final String apiSecret = "secret";
-    private static final String URL_CREATE = "https://w3api-test.startpay.ai/api/public/create_dc_order";
+    private static final String URL_CREATE = "https://w3api-test.mcyper.cc/api/public/create_dc_order";
 
     public static void createBatchTransfer(){
-        String url = "https://w3api-test.startpay.ai/api/public/create_batch_transfer_api";
+        String url = "https://w3api-test.mcyper.cc/api/public/create_batch_transfer_api";
 
         List<Map<String, String>> list = new ArrayList<>();
         Map<String, String> item = new HashMap<>();
@@ -31,7 +31,7 @@ public class StartPayUtil {
         body.put("taskName", "批量提现吗");
         body.put("remarks", "测试批量");
         body.put("transferOrderList", list);
-        String resp = StartPayClient.spPost(
+        String resp = McyperClient.spPost(
                 url,
                 body,
                 apiSecret,
@@ -50,7 +50,7 @@ public class StartPayUtil {
         params.put("subject", "商品名称");
         params.put("notifyUrl", "https://www.baidu.com/notify");
 
-        String resp = StartPayClient.spPost(
+        String resp = McyperClient.spPost(
                 URL_CREATE,
                 params,
                 apiSecret,

@@ -1,15 +1,15 @@
-# StartPay Go SDK 接入指南
+# Mcyper Go SDK 接入指南
 
 ## 安装
 
 ```bash
-go get github.com/itstartpay/startpay-sdk/startpay-go
+go get github.com/mcyper/mcyper-sdk/mcyper-go
 ```
 
 ## 初始化
 
 ```go
-import "github.com/itstartpay/startpay-sdk/startpay-go/startpay"
+import "github.com/mcyper/mcyper-sdk/mcyper-go/mcyper"
 
 apiKey := "your_api_key"
 apiSecret := "your_api_secret"
@@ -22,8 +22,8 @@ params := map[string]interface{}{
     "mchOrderNo": "ORDER123456",
 }
 
-resp, err := startpay.SpGet(
-    "https://w3api.startpay.ai/api/public/query_dc_order",
+resp, err := mcyper.SpGet(
+    "https://w3api.mcyper.cc/api/public/query_dc_order",
     params,
     apiSecret,
     apiKey,
@@ -47,8 +47,8 @@ params := map[string]interface{}{
     "notifyUrl":       "https://your-domain.com/notify",
 }
 
-resp, err := startpay.SpPostJson(
-    "https://w3api.startpay.ai/api/public/create_dc_order",
+resp, err := mcyper.SpPostJson(
+    "https://w3api.mcyper.cc/api/public/create_dc_order",
     params,
     apiSecret,
     apiKey,
@@ -74,7 +74,7 @@ func HandleCallback(c *gin.Context) {
     timestamp := c.GetHeader("SP-TIMESTAMP")
     sign := c.GetHeader("SP-SIGN")
     
-    valid := startpay.VerifySign(method, apiURL, params, timestamp, sign, apiSecret)
+    valid := mcyper.VerifySign(method, apiURL, params, timestamp, sign, apiSecret)
     if !valid {
         c.JSON(401, gin.H{"error": "invalid signature"})
         return

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-StartPay Python SDK 单元测试
+Mcyper Python SDK 单元测试
 
 测试核心功能：签名生成和验证
 """
@@ -9,10 +9,10 @@ import sys
 import os
 import time
 
-# 添加当前目录到Python路径，以便导入startpay模块
+# 添加当前目录到Python路径，以便导入mcyper模块
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from startpay import sign_message, map_to_sorted_query_string, verify_sign
+from mcyper import sign_message, map_to_sorted_query_string, verify_sign
 
 
 def test_sign_message():
@@ -85,7 +85,7 @@ def test_verify_sign():
 
 def main():
     """运行所有测试"""
-    print("StartPay Python SDK 单元测试")
+    print("Mcyper Python SDK 单元测试")
     print("=" * 40)
     
     try:

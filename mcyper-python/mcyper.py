@@ -1,7 +1,7 @@
 """
-StartPay Python SDK
+Mcyper Python SDK
 
-提供StartPay API的Python接口，包括：
+提供Mcyper API的Python接口，包括：
 - HMAC-SHA1签名生成和验证
 - GET/POST请求封装
 - 回调签名验证
@@ -199,7 +199,7 @@ def verify_sign(
     api_secret: str
 ) -> bool:
     """
-    验证StartPay回调签名
+    验证Mcyper回调签名
 
     Args:
         method: 请求方法 "POST" 或 "GET"
